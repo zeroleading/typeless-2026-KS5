@@ -91,6 +91,7 @@ const CONFIG = Object.freeze({
     subj_att: 'att %',
     subj_lates: 'lates',
     subj_eoy: 'eoy',
+    subj_mck: 'mck',
     subj_ucas: 'ucas',
     subj_ucas_ref: '✎ ucas ref.',
     subj_class_rank: 'rank'
@@ -120,6 +121,10 @@ const CONFIG = Object.freeze({
     EOY_REPORT: {
       name: 'End of Year Report',
       templateId: '1t9q9tDKkwt0zvJ1ppocfR5AdKYo7DQU24o13JfG5Wqg'
+    },
+    MOCK_REPORT: {
+      name: 'Mock Report',
+      templateId: '1xCF3B1CmCmCvXhZTpnZt8WO4o9AFi6kZ_dmdq-gaNvg'
     }
   }
 });

@@ -30,6 +30,7 @@ const DocumentBuilder = {
     let folderName = `${academicYear} ${collection} ${yearGroup} ${dateStr}`.trim();
     if (reportConfig.name === CONFIG.REPORTS.NEXT_STEPS_SUMMARY.name) folderName += " next-steps";
     if (reportConfig.name === CONFIG.REPORTS.EOY_REPORT.name) folderName += " EOY";
+    if (reportConfig.name === CONFIG.REPORTS.MOCK_REPORT.name) folderName += " MOCK";
     if (reportConfig.name === CONFIG.REPORTS.UCAS_REFERENCE.name) folderName += " ucas-refs";
     
     const batchFolder = outputFolder.createFolder(folderName);
@@ -190,6 +191,8 @@ const DocumentBuilder = {
   _isSubjectComplete: function(subj, reportName) {
     if (reportName === CONFIG.REPORTS.EOY_REPORT.name) {
       return subj.eoy !== '';
+    } else if (reportName === CONFIG.REPORTS.MOCK_REPORT.name) {
+      return subj.mck !== '';
     } else if (reportName === CONFIG.REPORTS.UCAS_REFERENCE.name) {
       // EOY and rank are supplementary; completeness strictly requires a predicted grade and reference narrative
       return subj.ucas !== '' && subj.ucasRef !== '';
@@ -430,6 +433,7 @@ const DocumentBuilder = {
       newRow.replaceText('{{ucas}}', subj.ucas || '');
       newRow.replaceText('{{prd}}', subj.prd || '');
       newRow.replaceText('{{eoy}}', subj.eoy || '');
+      newRow.replaceText('{{mck}}', subj.mck || '');
       newRow.replaceText('{{classRank}}', subj.classRank || '');
       
       targetTable.insertTableRow(templateRowIndex + index, newRow);

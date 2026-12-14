@@ -427,6 +427,7 @@ const DataService = {
     const ucasIdx = headers.indexOf((fieldMap['subj_ucas'] || '').toLowerCase());
     const prdIdx = headers.indexOf((fieldMap['subj_prd'] || '').toLowerCase());
     const eoyIdx = headers.indexOf((fieldMap['subj_eoy'] || '').toLowerCase());
+    const mckIdx = headers.indexOf((fieldMap['subj_mck'] || '').toLowerCase());
     const ucasRefIdx = headers.indexOf((fieldMap['subj_ucas_ref'] || '').toLowerCase());
     const classRankIdx = headers.indexOf((fieldMap['subj_class_rank'] || '').toLowerCase());
     
@@ -441,10 +442,11 @@ const DataService = {
       if (studentMap[adNo]) {
         // Further Maths Rename Logic:
         // Distinguish single Maths from standard cohorts during internal Progress Reviews,
-        // but retain canonical subject naming for both End of Year and UCAS reference reports.
+        // but retain canonical subject naming for End of Year, Mock, and UCAS reference reports.
         let finalSubjectName = fullSubjectName;
         if (isYear12 && sheetName === 'Ma' && fmStudents.has(adNo)) {
           if (reportConfig.name !== CONFIG.REPORTS.EOY_REPORT.name &&
+              reportConfig.name !== CONFIG.REPORTS.MOCK_REPORT.name &&
               reportConfig.name !== CONFIG.REPORTS.UCAS_REFERENCE.name) {
             finalSubjectName = 'Mathematics (for Further Maths)';
           }
@@ -458,6 +460,7 @@ const DataService = {
         const rawCi4 = ci4Idx > -1 ? row[ci4Idx] : '';
         const rawUcas = ucasIdx > -1 ? row[ucasIdx] : '';
         const rawEoy = eoyIdx > -1 ? row[eoyIdx] : '';
+        const rawMck = mckIdx > -1 ? row[mckIdx] : '';
         const rawUcasRef = ucasRefIdx > -1 ? row[ucasRefIdx] : '';
         const rawClassRank = classRankIdx > -1 ? row[classRankIdx] : '';
         
@@ -467,6 +470,8 @@ const DataService = {
         
         if (reportConfig.name === CONFIG.REPORTS.EOY_REPORT.name) {
           if (rawEoy === '') missingElements.push('EOY');
+        } else if (reportConfig.name === CONFIG.REPORTS.MOCK_REPORT.name) {
+          if (rawMck === '') missingElements.push('MCK');
         } else if (reportConfig.name === CONFIG.REPORTS.UCAS_REFERENCE.name) {
           // Only predicted grade and teacher reference are strictly mandatory for completeness
           if (rawUcas === '') missingElements.push('UCAS Grade');
@@ -500,6 +505,7 @@ const DataService = {
         const safeCrnt = formatGrade(rawCrnt);
         const safeUcas = formatGrade(rawUcas);
         const safeEoy = formatGrade(rawEoy);
+        const safeMck = formatGrade(rawMck);
         const rawPrd = prdIdx > -1 ? row[prdIdx] : '';
         const safePrd = formatGrade(rawPrd);
         
@@ -520,6 +526,7 @@ const DataService = {
           ucas: safeUcas,
           prd: safePrd,
           eoy: safeEoy,
+          mck: safeMck,
           ucasRef: rawUcasRef,
           classRank: rawClassRank
         };

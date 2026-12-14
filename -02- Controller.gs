@@ -42,6 +42,7 @@ function buildDynamicMenu() {
     menu.addItem('Run Progress Review', 'triggerProgressReview');
     menu.addItem('Run Next Steps Summary', 'triggerNextStepsSummary');
     menu.addItem('Run EOY Report', 'triggerEoyReport');
+    menu.addItem('Run MOCK Report', 'triggerMockReport');
     menu.addSeparator();
     menu.addItem('Run UCAS Collection (Sidebar)', 'showUcasSidebar');
     menuHasItems = true;
@@ -76,6 +77,7 @@ function triggerThaw() { Setup.thawImportSheet(); }
 function triggerProgressReview() { showBatchModal('PROGRESS_REVIEW', 'Progress Reviews'); }
 function triggerNextStepsSummary() { showBatchModal('NEXT_STEPS_SUMMARY', 'Next Steps Summaries'); }
 function triggerEoyReport() { showBatchModal('EOY_REPORT', 'End of Year Reports'); }
+function triggerMockReport() { showBatchModal('MOCK_REPORT', 'Mock Reports'); }
 
 /**
  * Opens the chunking modal dialog for heavy batch generation tasks.
